@@ -120,6 +120,116 @@
       </div>
     </section>
 
+    <!-- Checkout Modal -->
+    <div class="modal fade" tabindex="-1" id="checkout-modal">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content p-3">
+
+          <div class="modal-header">
+            <h5 class="modal-title">Complete Your Booking</h5>
+            <button class="btn-close" type="button" data-bs-dismiss="modal"></button>
+          </div>
+
+          <div class="modal-body">
+
+            <div class="row g-3">
+
+              <!-- Full Name -->
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" id="custName" class="form-control" placeholder="Full Name">
+                  <label for="custName">Full Name</label>
+                </div>
+              </div>
+
+              <!-- Email (auto-filled) -->
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="email" id="custEmail" class="form-control" readonly>
+                  <label for="custEmail">Email</label>
+                </div>
+              </div>
+
+              <!-- Selected Tour (auto-filled) -->
+              <div class="col-sm-8">
+                <div class="form-floating">
+                  <input type="text" id="custTour" class="form-control" readonly>
+                  <label for="custTour">Selected Tour</label>
+                </div>
+              </div>
+
+              <!-- Tour Date -->
+              <div class="col-sm-4">
+                <div class="form-floating">
+                  <input type="date" id="tourDate" class="form-control">
+                  <label for="tourDate">Tour Date</label>
+                </div>
+              </div>
+
+              <!-- People -->
+              <div class="col-sm-4">
+                <div class="form-floating">
+                  <input type="number" id="people" min="1" value="1" class="form-control">
+                  <label for="people">Number of People</label>
+                </div>
+              </div>
+
+              <!-- Price Summary -->
+              <div class="col-12 mt-3">
+                <h5 class="fw-bold">Price Summary</h5>
+                <p class="d-flex justify-content-between">
+                  <span>Subtotal:</span>
+                  <span>$<span id="subtotal">0.00</span></span>
+                </p>
+                <p class="d-flex justify-content-between">
+                  <span>Tax (8%):</span>
+                  <span>$<span id="tax">0.00</span></span>
+                </p>
+                <p class="d-flex justify-content-between fw-bold fs-5">
+                  <span>Total:</span>
+                  <span>$<span id="total">0.00</span></span>
+                </p>
+              </div>
+
+              <hr>
+
+              <!-- Mock Payment -->
+              <h5 class="fw-bold mt-3">Payment Details</h5>
+
+              <div class="col-sm-6">
+                <div class="form-floating">
+                  <input type="text" id="cardNumber" class="form-control" placeholder="Card Number">
+                  <label for="cardNumber">Card Number</label>
+                </div>
+              </div>
+
+              <div class="col-sm-3">
+                <div class="form-floating">
+                  <input type="text" id="expiry" class="form-control" placeholder="MM/YY">
+                  <label for="expiry">Expiry</label>
+                </div>
+              </div>
+
+              <div class="col-sm-3">
+                <div class="form-floating">
+                  <input type="text" id="cvv" class="form-control" placeholder="CVV">
+                  <label for="cvv">CVV</label>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button class="btn btn-primary" id="completeBooking">Complete Booking</button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+
     <!-- overview -->
     <section class="overview">
       <div class="container h-100 d-flex align-items-center">
@@ -156,7 +266,7 @@
               <img src="/assets/federico-bottos-uWmWoH9maR4-unsplash.jpg" class="card-img-top img-fluid"  alt="...">
               <div class="card-body">
                 <h5 class="card-title">Tromso, Norway - $899</h5>
-                <p class="card-text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempore quod pariatur nulla!</p>
+                <p class="card-text">Witness the Northern Lights dance above Arctic fjords in one of the world’s most reliable aurora hotspots.</p>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#booking-modal">Book a Tour</button>
               </div>
             </div>
@@ -166,7 +276,7 @@
               <img src="/assets/tim-trad-MMPHr6COxtU-unsplash.jpg" class="card-img-top img-fluid" alt="...">
               <div class="card-body">
                 <h5 class="card-title">Reykjavik, Iceland - $799</h5>
-                <p class="card-text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempore quod pariatur nulla!</p>
+                <p class="card-text">Catch vivid auroras glowing over volcanic landscapes, waterfalls, and wide-open Icelandic skies.</p>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#booking-modal">Book a Tour</button>
               </div>
             </div>
@@ -176,7 +286,7 @@
               <img src="/assets/luke-moore-xxj-pi9iDxo-unsplash.jpg" class="card-img-top img-fluid" alt="...">
               <div class="card-body">
                 <h5 class="card-title">Yukon, Canada - $849</h5>
-                <p class="card-text">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tempore quod pariatur nulla!</p>
+                <p class="card-text">Experience powerful aurora displays sweeping across untouched wilderness and vast northern horizons.</p>
                 <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#booking-modal">Book a Tour</button>
               </div>
             </div>
@@ -199,7 +309,7 @@
             </h2>
             <div id="collapseOne" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur autem aliquid itaque similique iure illo!
+                Our aurora tours typically range from 5 to 7 days, giving you plenty of time to explore each destination and maximize your chances of seeing the Northern Lights.
               </div>
             </div>
           </div>
@@ -211,7 +321,7 @@
             </h2>
             <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                Flights are not included in the base package, allowing you the flexibility to choose your preferred airline, departure city, and travel schedule. However, we’re happy to assist with flight recommendations.
               </div>
             </div>
           </div>
@@ -223,7 +333,7 @@
             </h2>
             <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
               <div class="accordion-body">
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. In, repudiandae.
+                Yes, you can cancel your trip. Cancellations made 30 days or more before departure receive a full refund; cancellations after that window may be subject to partial fees based on our policy.
               </div>
             </div>
           </div>
@@ -236,10 +346,101 @@
   <footer class="bg-dark py-5 mt-5">
     <div class="container text-light text-center">
       <p class="display-5 mb-3">AuroraTours</p>
-      <small class="text-white-50">&copy; Copyright by Stephanie. All rights reserved.</small>
+      <small class="text-white-50">&copy;2025 Copyright  by Stephanie. All rights reserved.</small>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    emailjs.init("J6f2zUNPMrnDWe53r"); // replace with your EmailJS public key
+
+    const tourSelect = document.getElementById("select1");
+    const emailInput = document.getElementById("email");
+
+    const custEmail = document.getElementById("custEmail");
+    const custTour = document.getElementById("custTour");
+
+    const peopleInput = document.getElementById("people");
+    const subtotalEl = document.getElementById("subtotal");
+    const taxEl = document.getElementById("tax");
+    const totalEl = document.getElementById("total");
+
+    let selectedPrice = 0;
+
+
+    // OPEN CHECKOUT MODAL
+    document.querySelector("#booking-modal .btn.btn-primary").addEventListener("click", () => {
+
+      const tourText = tourSelect.value;
+      custTour.value = tourText;
+
+      custEmail.value = emailInput.value;
+
+      // Extract price from selected option
+      selectedPrice = parseFloat(tourText.split("$")[1]);
+
+      updateTotals();
+
+      const checkout = new bootstrap.Modal(document.getElementById("checkout-modal"));
+      checkout.show();
+    });
+
+
+    // UPDATE PRICE WHEN PEOPLE CHANGES
+    peopleInput.addEventListener("input", updateTotals);
+
+    function updateTotals() {
+      const people = parseInt(peopleInput.value);
+      const subtotal = selectedPrice * people;
+      const tax = subtotal * 0.08;
+      const total = subtotal + tax;
+
+      subtotalEl.textContent = subtotal.toFixed(2);
+      taxEl.textContent = tax.toFixed(2);
+      totalEl.textContent = total.toFixed(2);
+    }
+
+
+    // COMPLETE BOOKING
+    document.getElementById("completeBooking").addEventListener("click", () => {
+
+      const name = document.getElementById("custName").value;
+      const email = custEmail.value;
+      const tour = custTour.value;
+      const date = document.getElementById("tourDate").value;
+      const people = peopleInput.value;
+
+      const subtotal = subtotalEl.textContent;
+      const tax = taxEl.textContent;
+      const total = totalEl.textContent;
+
+      const orderID = "AT-" + Math.floor(Math.random() * 900000 + 100000);
+
+      emailjs.send("service_jya8lt9", "template_32exopj", {
+        name,
+        email,
+        tour,
+        date,
+        people,
+        order_id: orderID,
+        subtotal,
+        tax,
+        total
+      })
+      .then(() => {
+        alert("Booking Confirmed! Receipt sent to " + email);
+        location.reload();
+      })
+      .catch((err) => {
+        console.error("EmailJS ERROR:", err);
+        alert("Sending failed. Check EmailJS settings.");
+      });
+
+    });
+  </script>
+
 </body>
 </html>
